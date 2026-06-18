@@ -1,0 +1,20 @@
+[package]
+name = "rslogo"
+version = "0.1.0"
+edition = "2021"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+chumsky = "1.0.0-alpha.6"
+clap = { version = "3.2.0", features = ["derive"] }
+logos = "0.14.0"
+unsvg = "1.1.1"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "z"
+strip = true
+overflow-checks = false
